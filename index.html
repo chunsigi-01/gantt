@@ -82,7 +82,7 @@ main{flex:1;overflow:auto;border-top:1px solid var(--line);position:relative;ove
 #hid{display:flex;flex-wrap:wrap;align-items:center;gap:6px;color:var(--sub);font-size:14px}#hid button{padding:0 11px;color:var(--blue);border-color:var(--blue)}
 .hc label,.hcp{white-space:nowrap}.hd .hc{flex-direction:column;justify-content:center;gap:5px;padding:0 2px}.hc label,.hcp{display:flex;align-items:center;justify-content:center;gap:4px;height:28px;padding:0 4px;font-size:12px;font-weight:400;color:var(--sub);cursor:pointer;border-radius:6px}.hc label:hover,.mo .hcp:hover{background:var(--sel);color:var(--ink)}.hc input,.hcp input{width:16px;height:16px;min-height:0;margin:0;padding:0;flex:none;accent-color:var(--blue);cursor:pointer}
 .mo .hcp{position:absolute;bottom:1px;left:50%;transform:translateX(-50%);height:25px;z-index:2;background:var(--soft)}.g-wk .mo.wk{z-index:1}.g-wk .mo.wk .hcp{padding:0 2px}.mo .hcp:has(:only-child){padding:0 3px}
-.hd .ce{overflow:hidden}.row:not(.hd) .nm{box-shadow:0 1px 0 var(--line)}.num.lk{color:var(--blue);font-weight:600;text-decoration:underline dotted;text-underline-offset:4px}.gl.we{background:light-dark(#ffd8a8,#5c3a12)}.gl.ho{background:light-dark(#ffd8a8,#5c3a12)}.mo.wk:is(.ho,.sa):not(.tw):not(.fin){background:light-dark(#ffb866,#8a5312);color:light-dark(#5f2f00,#ffe9cf);font-weight:700}.gl.cut{width:0;margin-left:-1px;background:none;border-left:2px dashed var(--blue);opacity:.55;z-index:1;pointer-events:none}
+.hd .ce{overflow:hidden}.row:not(.hd) .nm{box-shadow:0 1px 0 var(--line)}@keyframes stl{0%,55%{opacity:1}75%,85%{opacity:.12}}.stl{color:var(--red);font-weight:700;animation:stl 1.4s ease-in-out infinite}.num.lk{color:var(--blue);font-weight:600;text-decoration:underline dotted;text-underline-offset:4px}.gl.we{background:light-dark(#ffd8a8,#5c3a12)}.gl.ho{background:light-dark(#ffd8a8,#5c3a12)}.mo.wk:is(.ho,.sa):not(.tw):not(.fin){background:light-dark(#ffb866,#8a5312);color:light-dark(#5f2f00,#ffe9cf);font-weight:700}.gl.cut{width:0;margin-left:-1px;background:none;border-left:2px dashed var(--blue);opacity:.55;z-index:1;pointer-events:none}
 @media(max-width:760px){#hid{display:none}#fit{flex:1 0 100%;white-space:normal}}
 .hd .nm.lvs{flex-direction:column;justify-content:center;gap:5px}#lvb{display:flex;gap:4px}#lvb button{min-height:0;height:28px;min-width:36px;padding:0 6px;font-size:13px;font-weight:600;border-radius:6px}#lvb.tight button{min-width:30px;padding:0 2px}#lvb button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0c1526)}
 .hd{position:sticky;top:0;z-index:5;height:var(--hh)!important;background:var(--soft)}
@@ -192,7 +192,7 @@ const under=id=>(kid[id]||[]).flatMap(k=>[k.id,...under(k.id)]);
 function loops(t,p){const bad=new Set([t,...under(t)]),seen=new Set(),q=[p];while(q.length){const x=q.pop();if(bad.has(x))return true;if(seen.has(x)||!by[x])continue;seen.add(x);(kid[x]||[]).forEach(k=>q.push(k.id));for(let a=by[x];a;a=by[a.par])q.push(...pre(a))}return false}
 const anyLoop=()=>T.some(t=>pre(t).some(p=>loops(t.id,p)));
 function anc(a,b){for(let x=by[b];x;x=by[x.par])if(x.id===a)return true;return false}
-let LK={};const lkt=x=>x.name+' '+x.n.toLocaleString()+' / '+x.base.toLocaleString()+'대 ('+(x.n/x.base*100).toFixed(1)+'%)'+(x.at?' · '+x.at+' 기준':'');let hov='',ht;let cap=99,capK='';
+const still=t=>{const r=R[t.id],n=isD(t.pd)?num(today())-num(t.pd):0;return !r.kids&&r.p>0&&r.p<100&&n>=2?n:0};let dd=today();let LK={};const lkt=x=>x.name+' '+x.n.toLocaleString()+' / '+x.base.toLocaleString()+'대 ('+(x.n/x.base*100).toFixed(1)+'%)'+(x.at?' · '+x.at+' 기준':'');let hov='',ht;let cap=99,capK='';
 const fkey=()=>[$('q').value.trim(),pw,filt].join('|');
 const isOn=()=>!!($('q').value.trim()||pw||filt),capNow=()=>capK===fkey()?cap:99;
 function lvBar(){const all=[];const go=p=>(kid[p]||[]).forEach(t=>{all.push(t);go(t.id)});all.push(by[cur]);go(cur);const mx=Math.max(...all.map(t=>R[t.id].lv)),ps=all.filter(t=>R[t.id].kids);let h='';
@@ -267,7 +267,7 @@ function draw(){
   cols.forEach(([c])=>{
    if(c==='name')h+='<div class="nm" data-c="name" title="'+esc(t.name)+'" style="padding-left:'+(4+(r.lv-1)*(ph?10:18))+'px">'+(r.kids?'<button class="tg" data-a="fold" aria-label="'+(shut.has(t.id)?'펼치기':'접기')+'">'+(shut.has(t.id)?'▶':'▼')+'</button>':'<span style="width:'+(ph?8:26)+'px;flex:none"></span>')+'<span class="w">'+r.wbs+'</span><span class="t">'+esc(t.name)+'</span>'+(two?'<span class="br"></span><span class="ops" style="margin-left:'+(26-(r.lv-1)*18)+'px">'+(t.id===cur?'':'<button class="q lv" data-a="out" aria-label="레벨 올리기" title="레벨 올리기"'+(t.par===cur?' disabled':'')+'>◀</button><button class="q lv" data-a="in" aria-label="레벨 내리기" title="레벨 내리기 (바로 위 과업의 하위로)"'+(sib(t)[0]===t?' disabled':'')+'>▶</button><button class="q lv" data-a="up" aria-label="위로 옮기기" title="위로 옮기기">▲</button><button class="q lv" data-a="down" aria-label="아래로 옮기기" title="아래로 옮기기">▼</button><button class="q" data-a="move" title="다른 WBS로 옮기기">옮기기</button><button class="q" data-a="add" aria-label="같은 레벨 추가" title="같은 레벨 추가">+</button>')+'<button class="q" data-a="sub">+ 하위</button><button class="q del" data-a="del">삭제</button></span>':'')+'</div>';
    else if(c==='st')h+='<div><span class="tag s-'+r.st+'">'+ST[r.st]+'</span></div>';
-   else if(c==='pct')h+='<div class="num'+(LK[t.id]?' lk':'')+'" data-c="pct"'+(LK[t.id]?' title="자동 연동: '+esc(lkt(LK[t.id]))+'"':'')+'>'+Math.round(r.p-(r.p<100&&r.p>99.5?1:0))+'%</div>';
+   else if(c==='pct')h+='<div class="num'+(LK[t.id]?' lk':'')+'" data-c="pct" title="'+esc([still(t)?still(t)+'일째 실적이 오르지 않았습니다. 마지막으로 오른 날: '+t.pd:'',LK[t.id]?'자동 연동: '+lkt(LK[t.id]):''].filter(Boolean).join(' / '))+'">'+(still(t)?'<b class="stl">':'')+Math.round(r.p-(r.p<100&&r.p>99.5?1:0))+'%'+(still(t)?'</b>':'')+'</div>';
    else if((c==='start'||c==='end')&&!r.kids&&can())h+='<div class="dc" data-c="'+c+'"><input type="date" class="di'+(t[c]?'':' no')+'" max="2099-12-31" aria-label="'+esc(t.name)+' '+LABEL[c]+'" value="'+esc(t[c])+'"></div>';
    else if(c==='start'||c==='end')h+='<div data-c="'+c+'">'+esc(c==='start'?r.s:r.e)+'</div>';
    else if(c==='out')h+='<div data-c="out" class="os">'+outs(t).map(([n,u])=>olink(n,u)).join('')+'</div>';
@@ -317,7 +317,7 @@ function apply(ops){ops.forEach(o=>{
  if(o.k==='add')T.push(...JSON.parse(JSON.stringify(o.list)));
  else if(o.k==='del')T=T.filter(t=>!o.ids.includes(t.id));
  else if(o.k==='res')T.push(...JSON.parse(JSON.stringify(o.list)));
- else if(o.k==='set'){const t=T.find(x=>x.id===o.id);if(t)Object.assign(t,o.set)}})}
+ else if(o.k==='set'){const t=T.find(x=>x.id===o.id);if(t){if('pct'in o.set&&+o.set.pct>(+t.pct||0))t.pd=today();Object.assign(t,o.set)}}})}
 const inv=o=>o.k==='add'?{k:'del',ids:o.list.map(t=>t.id)}:o.k==='del'?{k:'res',list:o.old,ids:o.ids}:o.k==='res'?{k:'del',ids:o.list.map(t=>t.id),old:o.list}:{k:'set',id:o.id,set:o.was,was:o.set};
 const dstr=i=>new Date(i*DAY).toISOString().slice(0,10),rest=i=>new Date(i*DAY).getUTCDay()%6===0||!!holi(i),nextW=i=>{while(rest(i))i++;return i};
 const md=s=>+s.slice(5,7)+'/'+ +s.slice(8,10);
@@ -358,7 +358,7 @@ async function push(){
   ver=r.ver;if(queue.length)push();else{state('저장됨 '+hm());if(r.tasks)take(r)}}
  catch(e){busy=false;failed=true;state('저장되지 않았습니다. 입력한 내용은 화면에 그대로 있습니다.',true)}}
 function take(r){if(!r.tasks)return;T=r.tasks;ver=r.ver;if(r.me)me=r.me;draw()}
-async function poll(){if(!GAS||document.hidden||busy||queue.length||editing||$('dlg').open||$('head').hidden)return;try{const r=await call('load',ver);if(r.gate)return gate(r);if(r.links)LK=r.links;if(r.tasks&&!busy&&!queue.length&&!editing&&!$('dlg').open){take(r);state('다른 분이 고친 내용을 반영했습니다 '+hm())}}catch(e){}}
+async function poll(){if(!GAS||document.hidden||busy||queue.length||editing||$('dlg').open||$('head').hidden)return;if(dd!==today()){dd=today();draw()}try{const r=await call('load',ver);if(r.gate)return gate(r);if(r.links)LK=r.links;if(r.tasks&&!busy&&!queue.length&&!editing&&!$('dlg').open){take(r);state('다른 분이 고친 내용을 반영했습니다 '+hm())}}catch(e){}}
 
 const sib=t=>kid[by[t.par]?t.par:'']||[];
 function between(a,b){return a==null&&b==null?1000:a==null?b-1000:b==null?a+1000:(a+b)/2}
